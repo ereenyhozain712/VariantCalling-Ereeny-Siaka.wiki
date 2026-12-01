@@ -189,7 +189,7 @@ bcftools index raw_variants.vcf.gz ; bcftools stats -s - raw_variants.vcf.gz
 
 **Reading the VCF:** `CHROM POS ID REF ALT QUAL FILTER INFO FORMAT` + one column per sample. `GT` genotype (`0/0`, `0/1`, `1/1`, `./.` missing), `PL` genotype likelihoods, `DP` depth, `AD` reads for REF,ALT.
 
-**Check (test data):** 48 samples · 5,623 variants (4,653 SNPs + 970 indels) · Ts/Tv = 1.69. Ts/Tv ≈ 2 for real plant SNPs, ≈ 0.5 for random errors: many raw variants are errors, removed in step 8.
+**Check (test data):** 48 samples · 5,622 variants (4,653 SNPs + 970 indels) · Ts/Tv = 1.69. Ts/Tv ≈ 2 for real plant SNPs, ≈ 0.5 for random errors: many raw variants are errors, removed in step 8.
 
 | Message | Cause → solution |
 |---|---|
@@ -213,7 +213,7 @@ bcftools index raw_variants.vcf.gz ; bcftools stats -s - raw_variants.vcf.gz
 
 **Output:** `filtered_snps.vcf.gz`, `filter_funnel.txt`, `filtered_snps_genotypes.tsv`, `filtered_snps_per_sample.tsv`, `filtered_snps.stats.txt`.
 
-**Check (test data):** 5,623 → 4,653 → 743 → 205 → 159 → **159 SNPs** · Ts/Tv rises to 2.00 · mean missing ≈ 52 % · heterozygosity ≈ 1.1 % (soybean is self-pollinating: almost all genotypes should be homozygous) · `MIN_MAF=0.05` → 6 SNPs · `MAX_MISSING=0.5` → 57 SNPs.
+**Check (test data):** 5,622 → 4,653 → 743 → 205 → 159 → **159 SNPs** · Ts/Tv rises to 2.00 · mean missing ≈ 52 % · heterozygosity ≈ 1.1 % (soybean is self-pollinating: almost all genotypes should be homozygous) · `MIN_MAF=0.05` → 6 SNPs · `MAX_MISSING=0.5` → 57 SNPs.
 * High missing data is normal for low-coverage GBS (each sample covers a different random subset of loci); it is usually filled by imputation.
 * Most SNPs are `1/1` in all samples: differences between the reference (Williams 82) and the whole population, not useful for GWAS; a MAF filter removes them.
 
