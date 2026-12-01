@@ -45,7 +45,7 @@ main.sh
 | `Raw FASTQ not found` / `Barcode file not found` | Files missing in `data/`, or wrong name in `config.sh` |
 | `Barcode file has Windows line endings` | `sed -i 's/\r$//' data/FC20150701_1_barcodes.txt` |
 | `Cannot find the GitHub repository (git remote)` | The folder was downloaded as a ZIP, not cloned → use `git clone`, or download the 7 files from the Releases page into `refgenome/` |
-| `Download of X failed` | No internet, or private repository → make the repository public, or download by hand |
+| `Download of X failed` | Connect to a stable network connection |
 | `Missing reference file` after download | Interrupted download → delete that file and run again |
 
 ---
